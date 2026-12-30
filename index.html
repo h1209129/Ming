@@ -61,6 +61,7 @@
       display: flex;
       gap: 22px;
       list-style: none;
+      align-items: center;
     }
     .nav-links a {
       text-decoration: none;
@@ -70,6 +71,32 @@
       transition: color 0.25s;
     }
     .nav-links a:hover { color: var(--accent-dark); }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .nav-pdf-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--accent-dark);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(92, 107, 115, 0.2);
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .nav-pdf-btn:hover {
+      background: #4A575E;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(92, 107, 115, 0.28);
+    }
 
     /* Hero */
     header.hero {
@@ -600,7 +627,10 @@
     footer strong { color: var(--accent-dark); }
 
     @media (max-width: 768px) {
+      .nav-inner { padding: 12px 16px; gap: 10px; }
+      .nav-brand { font-size: 0.95rem; }
       .nav-links { display: none; }
+      .nav-pdf-btn { padding: 7px 14px; font-size: 0.82rem; }
       .lb-prev { left: 8px; }
       .lb-next { right: 8px; }
     }
@@ -611,12 +641,15 @@
   <nav>
     <div class="nav-inner">
       <a href="#top" class="nav-brand">劉明政 ｜工程履歷與實績</a>
-      <ul class="nav-links">
-        <li><a href="#about">關於我</a></li>
-        <li><a href="#licenses">專業證照</a></li>
-        <li><a href="#timeline">職涯時間軸</a></li>
-        <li><a href="#portfolio">工程實績作品集</a></li>
-      </ul>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#about">關於我</a></li>
+          <li><a href="#licenses">專業證照</a></li>
+          <li><a href="#timeline">職涯時間軸</a></li>
+          <li><a href="#portfolio">工程實績作品集</a></li>
+        </ul>
+        <a href="https://h1209129.github.io/Ming/%E5%8A%89%E6%98%8E%E6%94%BF%E5%B1%A5%E6%AD%B7.pdf" target="_blank" rel="noopener noreferrer" class="nav-pdf-btn">下載履歷 PDF</a>
+      </div>
     </div>
   </nav>
 
