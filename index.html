@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>劉明政 ｜ 工程履歷與實績</title>
+  <style>
+    :root {
+      --bg: #F5F2EE;
+      --surface: #FAF8F5;
+      --card: #FFFFFF;
+      --text: #3A3835;
+      --muted: #7B756D;
+      --accent: #8D99AE;
+      --accent-dark: #5C6B73;
+      --sage: #A3B18A;
+      --clay: #C8B6A6;
+      --border: #E5DFD7;
+      --shadow: 0 12px 32px rgba(58, 56, 53, 0.06);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism Nav */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(250, 248, 245, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-brand {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--accent-dark); }
+
+    /* Hero */
+    header.hero {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      background: radial-gradient(circle at 20% 20%, rgba(163, 177, 138, 0.16), transparent 45%),
+                  radial-gradient(circle at 80% 80%, rgba(141, 153, 174, 0.18), transparent 45%),
+                  var(--bg);
+    }
+    .hero-inner { max-width: 860px; }
+    .hero-avatar {
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      margin: 0 auto 22px;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--sage), var(--accent));
+      box-shadow: 0 12px 28px rgba(58, 56, 53, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid var(--card);
+      display: block;
+      background: var(--surface);
+    }
+    .avatar-fallback {
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 4px solid var(--card);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: 0.08em;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .hero-sub {
+      font-size: 1.12rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+      letter-spacing: 0.04em;
+    }
+    .hero-bio {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      font-size: 1rem;
+      color: var(--text);
+      text-align: left;
+      box-shadow: var(--shadow);
+      margin-bottom: 34px;
+    }
+    .hero-bio strong { color: var(--accent-dark); }
+    .hero-cta {
+      display: inline-flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn {
+      padding: 12px 28px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+    }
+    .btn-primary {
+      background: var(--accent-dark);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(92, 107, 115, 0.25);
+    }
+    .btn-primary:hover { transform: translateY(-2px); background: #4A575E; }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--accent-dark);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { transform: translateY(-2px); background: var(--surface); }
+
+    /* Sections */
+    section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 90px 24px;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+    .section-header h2 {
+      font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+      color: var(--text);
+      margin-bottom: 12px;
+      letter-spacing: 0.03em;
+    }
+    .section-header p {
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Licenses Grid */
+    .licenses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .license-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .license-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--sage);
+    }
+    .license-dot {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--sage);
+      flex-shrink: 0;
+    }
+    .license-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      border-left: 2px solid var(--clay);
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .timeline-item {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 30px;
+      box-shadow: var(--shadow);
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -37px;
+      top: 30px;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--accent-dark);
+      border: 3px solid var(--bg);
+    }
+    .timeline-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .timeline-company {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+    .timeline-period {
+      font-size: 0.88rem;
+      color: var(--muted);
+      background: var(--surface);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .timeline-role {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .timeline-projects {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 8px 18px;
+      margin-top: 8px;
+    }
+    .timeline-projects li {
+      font-size: 0.9rem;
+      color: var(--muted);
+      padding-left: 16px;
+      position: relative;
+    }
+    .timeline-projects li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--sage);
+      font-weight: bold;
+    }
+
+    /* Filter Tabs */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 36px;
+    }
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent-dark);
+      color: #fff;
+      border-color: var(--accent-dark);
+    }
+
+    /* Portfolio Grid */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 24px;
+    }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(58, 56, 53, 0.11);
+    }
+    .card-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(135deg, #EAE4DC, #DCE1E6);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+    .project-card:hover .card-thumb img { transform: scale(1.04); }
+    .img-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      color: var(--accent-dark);
+      font-size: 0.88rem;
+      background: linear-gradient(135deg, #EFEBE5, #E2E6EA);
+    }
+    .card-badge {
+      position: absolute;
+      top: 12px; left: 12px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      color: var(--accent-dark);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .card-count {
+      position: absolute;
+      bottom: 12px; right: 12px;
+      background: rgba(58, 56, 53, 0.68);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+    }
+    .card-body {
+      padding: 20px 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 2.9em;
+    }
+    .card-summary {
+      margin-top: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.5;
+      min-height: 4.5em;
+      display: flex;
+      align-items: flex-start;
+    }
+    .card-summary strong {
+      color: var(--accent-dark);
+      flex-shrink: 0;
+    }
+
+    /* Card Action Buttons (YouTube & 360 Panorama) */
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 6px;
+      min-height: 32px;
+      align-items: center;
+    }
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+    .action-btn.yt-btn {
+      background: #F4EFEA;
+      border-color: var(--clay);
+      color: #6B4F4F;
+    }
+    .action-btn.yt-btn:hover {
+      background: #6B4F4F;
+      color: #fff;
+      border-color: #6B4F4F;
+    }
+    .action-btn.pano-btn {
+      background: #EEF2ED;
+      border-color: var(--sage);
+      color: #4F6349;
+    }
+    .action-btn.pano-btn:hover {
+      background: #4F6349;
+      color: #fff;
+      border-color: #4F6349;
+    }
+
+    /* Lightbox */
+    /* Lightbox (Photo) */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(38, 36, 33, 0.88);
+      backdrop-filter: blur(10px);
+      z-index: 2000;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lb-close {
+      position: absolute;
+      top: 20px; right: 26px;
+      font-size: 2rem;
+      color: #fff;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    .lb-stage {
+      position: relative;
+      max-width: 960px;
+      width: 100%;
+      max-height: 68vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-stage img {
+      max-width: 100%;
+      max-height: 68vh;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      object-fit: contain;
+    }
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: none;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .lb-nav:hover { background: rgba(255, 255, 255, 0.32); }
+    .lb-prev { left: -56px; }
+    .lb-next { right: -56px; }
+    .lb-caption {
+      margin-top: 18px;
+      color: #F5F2EE;
+      text-align: center;
+      max-width: 780px;
+    }
+    .lb-caption h3 { font-size: 1.12rem; margin-bottom: 6px; }
+    .lb-caption p { font-size: 0.9rem; color: #D5CFC6; }
+    .lb-counter { font-size: 0.82rem; color: #B8B1A7; margin-top: 6px; }
+
+    /* YouTube Video Lightbox */
+    .video-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 29, 27, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 2100;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .video-lightbox.open { display: flex; }
+    .video-wrap {
+      width: 100%;
+      max-width: 960px;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    .video-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .video-title {
+      color: #F5F2EE;
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 48px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    footer strong { color: var(--accent-dark); }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .lb-prev { left: 8px; }
+      .lb-next { right: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">劉明政 ｜工程履歷與實績</a>
+      <ul class="nav-links">
+        <li><a href="#about">關於我</a></li>
+        <li><a href="#licenses">專業證照</a></li>
+        <li><a href="#timeline">職涯時間軸</a></li>
+        <li><a href="#portfolio">工程實績作品集</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero-inner reveal">
+      <div class="hero-avatar">
+        <img id="heroAvatarImg" alt="劉明政" />
+        <div class="avatar-fallback" id="heroAvatarFallback">劉明政</div>
+      </div>
+      <h1>劉明政</h1>
+      <p class="hero-sub">Liu Ming Cheng・工程履歷與實績</p>
+      <div class="hero-bio" id="about">
+        擁有超過 20 年公共與民間工程經歷，涵蓋社會住宅機電監造、景觀遊憩設施營造、自行車道改善、文化場館與校園建築機電等領域；曾參與國家級指標建築『<strong>臺中大都會歌劇院新建工程</strong>』之機電工程界面整合，以及『<strong>彰化縣東勢林場遊樂區景觀統包工程</strong>』之大型戶外遊憩與設施營造，專注於施工品質控管、跨界面整合與現場進度協調。
+      </div>
+      <div class="hero-cta">
+        <a href="#portfolio" class="btn btn-primary">瀏覽工程實績</a>
+        <a href="#timeline" class="btn btn-secondary">檢視職涯時間軸</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="licenses">
+    <div class="section-header reveal">
+      <h2>專業證照與核心資格</h2>
+      <p>具備公共工程品質管理、工地主任、職業安全衛生與機電配線配管等多元專業資格。</p>
+    </div>
+    <div class="licenses-grid reveal">
+      <div class="license-card"><span class="license-dot"></span><span class="license-name">工地主任</span></div>
+      <div class="license-card"><span class="license-dot"></span><span class="license-name">公共工程品質管理人員</span></div>
+      <div class="license-card"><span class="license-dot"></span><span class="license-name">甲種職業安全衛生業務主管</span></div>
+      <div class="license-card"><span class="license-dot"></span><span class="license-name">台灣職安卡</span></div>
+      <div class="license-card"><span class="license-dot"></span><span class="license-name">下水道用戶排水設備承裝</span></div>
+      <div class="license-card"><span class="license-dot"></span><span class="license-name">缺氧作業主管</span></div>
+      <div class="license-card"><span class="license-dot"></span><span class="license-name">急救人員</span></div>
+      <div class="license-card"><span class="license-dot"></span><span class="license-name">吊掛作業人員</span></div>
+      <div class="license-card"><span class="license-dot"></span><span class="license-name">自來水管配管技術士</span></div>
+      <div class="license-card"><span class="license-dot"></span><span class="license-name">室內配線(屋內線路裝修)技術士</span></div>
+      <div class="license-card"><span class="license-dot"></span><span class="license-name">兒童遊戲場管理人員結業證書</span></div>
+      <div class="license-card"><span class="license-dot"></span><span class="license-name">航空無人機 普通操作證</span></div>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <div class="section-header reveal">
+      <h2>職涯時間軸</h2>
+      <p>依任職期間完整紀錄參與執行之 30 項公共與民間工程實績。</p>
+    </div>
+    <div class="timeline reveal">
+
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <div class="timeline-company">恩典聯合建築師事務所</div>
+          <div class="timeline-period">現職</div>
+        </div>
+        <div class="timeline-role">工程品管監造人員</div>
+        <ul class="timeline-projects">
+          <li>臺中市北屯區「廍子安居」社會住宅新建統包工程</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <div class="timeline-company">元圃景觀工程有限公司</div>
+          <div class="timeline-period">2022/12 – 2026/03 ・ 2017/11 – 2018/12</div>
+        </div>
+        <div class="timeline-role">工程品管監造人員</div>
+        <ul class="timeline-projects">
+          <li>臺中市鰲峰山公園特色遊戲場工程</li>
+          <li>臺中巿自行車道景觀綠美化改善工程</li>
+          <li>113年度臺中市自行車道景觀綠美化改善工程</li>
+          <li>113年度豐原后里東勢及石岡區自行車道修繕工程</li>
+          <li>臺中市石岡區東豐綠廊道周遭綠美化景觀營造工程</li>
+          <li>頂花園教育場域景觀工程</li>
+          <li>海棠島水陸域設施建構工程</li>
+          <li>111年度東后豐自行車道遊憩設施改善工程</li>
+          <li>2018臺中世界花卉博覽會后里馬場植栽佈展工程</li>
+          <li>2018臺中世界花卉博覽會外埔永豐園區細部植栽工程</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <div class="timeline-company">大城環境工程顧問有限公司</div>
+          <div class="timeline-period">2019/01 – 2022/12</div>
+        </div>
+        <div class="timeline-role">工程品管監造人員</div>
+        <ul class="timeline-projects">
+          <li>奮起湖地區周邊遊憩環境優化工程</li>
+          <li>石棹茶街及周邊遊憩服務設施改善工程</li>
+          <li>茶林山步道及周邊環境改善工程</li>
+          <li>瑞峰1314既有步道及周邊環境改善工程</li>
+          <li>隙頂二延平步道觀光環境優化工程</li>
+          <li>奮起湖地區杉林步道及周邊環境改善工程</li>
+          <li>台61線龍鳳旅遊驛站改善工程</li>
+          <li>魚池鄉金龍山遊憩區整體營造暨景觀改善工程</li>
+          <li>彰化縣東勢林場遊樂區景觀統包工程</li>
+          <li>觸口遊客中心及牛埔仔大草原周邊環境改善工程</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <div class="timeline-company">技嘉電機工業技師事務所</div>
+          <div class="timeline-period">2016/08 – 2017/11</div>
+        </div>
+        <div class="timeline-role">工程品管監造人員</div>
+        <ul class="timeline-projects">
+          <li>嘉義縣水銀路燈落日計畫工程</li>
+          <li>苗栗縣水銀路燈落日計畫工程標(第一區)</li>
+          <li>彰化縣水銀路燈落日計畫工程</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <div class="timeline-company">弘邦技術股份有限公司</div>
+          <div class="timeline-period">2010/07 – 2016/03</div>
+        </div>
+        <div class="timeline-role">現場工程師</div>
+        <ul class="timeline-projects">
+          <li>興富發建設-竹北莊敬段269地號-巨人</li>
+          <li>臺中大都會歌劇院新建工程-第二期主體工程</li>
+          <li>國立中央大學國鼎光電大樓與客家學院大樓新建工程</li>
+          <li>國立中央大學人文社會科學大樓新建工程暨植栽工程</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <div class="timeline-company">隆程興業有限公司</div>
+          <div class="timeline-period">2005/07 – 2010/07</div>
+        </div>
+        <div class="timeline-role">現場工程師</div>
+        <ul class="timeline-projects">
+          <li>高鐵桃園車站特定區區段徵收公共工程機電後續整合標</li>
+          <li>中臺科技大學圖書館新建工程</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <div class="section-header reveal">
+      <h2>工程實績作品集</h2>
+      <p>公共工程與民間指標建案之現場施工與竣工紀錄，涵蓋社會住宅機電、景觀遊憩、步道改善、文化場館與校園建築等領域，點擊任一專案卡片即可檢視該專案簡介與實景照片。</p>
+    </div>
+
+    <div class="filter-bar reveal" id="filterBar">
+      <button class="filter-btn active" data-cat="all">全部專案 (30)</button>
+      <button class="filter-btn" data-cat="社會住宅與建築機電">社會住宅與建築機電</button>
+      <button class="filter-btn" data-cat="自行車道與公園景觀">自行車道與公園景觀</button>
+      <button class="filter-btn" data-cat="步道與觀光遊憩">步道與觀光遊憩</button>
+      <button class="filter-btn" data-cat="公共照明與基礎設施">公共照明與基礎設施</button>
+    </div>
+
+    <div class="portfolio-grid" id="portfolioGrid"></div>
+  </section>
+
+  <footer>
+    <p><strong>劉明政 ・Liu Ming Cheng｜工程履歷與實績</strong></p>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" id="lbClose" aria-label="關閉">&times;</button>
+    <div class="lb-stage">
+      <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一張">&#10094;</button>
+      <img id="lbImg" src="" alt="" />
+      <button class="lb-nav lb-next" id="lbNext" aria-label="下一張">&#10095;</button>
+    </div>
+    <div class="lb-caption">
+      <h3 id="lbTitle"></h3>
+      <p id="lbDesc"></p>
+      <div class="lb-counter" id="lbCounter"></div>
+    </div>
+  </div>
+
+  <!-- YouTube Video Lightbox -->
+  <div class="video-lightbox" id="videoLightbox">
+    <button class="lb-close" id="vlbClose" aria-label="關閉影片">&times;</button>
+    <div class="video-wrap">
+      <iframe id="vlbIframe" src="" title="YouTube video player" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+    <div class="video-title" id="vlbTitle"></div>
+  </div>
+
+  <script>
+    const EXTS = ['.jpg', '.png', '.avif', '.jpeg', '.JPG', '.PNG', '.webp'];
+
+    const projects = [
+      {
+        title: "臺中市北屯區「廍子安居」社會住宅新建統包工程",
+        cat: "社會住宅與建築機電",
+        summary: "2公頃、1,430戶｜工程經費 ：79億",
+        images: [
+          "./image/第20頁臺中市北屯區「廍子安居」社會住宅新建統包工程-1.png",
+          "./image/第20頁臺中市北屯區「廍子安居」社會住宅新建統包工程-2.jpg",
+          "./image/第20頁臺中市北屯區「廍子安居」社會住宅新建統包工程-3.jpg"
+        ],
+        captions: ["建築外觀透視圖", "一樓店鋪與入口廣場", "社區中庭步道與休憩空間"]
+      },
+      {
+        title: "臺中市鰲峰山公園特色遊戲場工程",
+        cat: "自行車道與公園景觀",
+        summary: "3,000平方公尺｜工程經費 ： 6,800萬",
+        images: [
+          "./image/第19頁臺中市鰲峰山公園特色遊戲場工程-1.jpg",
+          "./image/第19頁臺中市鰲峰山公園特色遊戲場工程-2.jpg",
+          "./image/第19頁臺中市鰲峰山公園特色遊戲場工程-3.jpg"
+        ],
+        captions: ["遊戲場高空俯瞰全景與空中廊道", "主塔與多條管狀溜滑梯", "谷溜遊戲場入口意象與斜坡滑梯"]
+      },
+      {
+        title: "臺中巿自行車道景觀綠美化改善工程",
+        cat: "自行車道與公園景觀",
+        summary: "合計 34 公里｜工程經費 ： 3000萬",
+        images: [
+          "./image/第19頁臺中巿自行車道景觀綠美化改善工程113年度臺中市自行車道景觀綠美化改善工程.avif"
+        ],
+        captions: ["林蔭蜿蜒自行車道"]
+      },
+      {
+        title: "113年度臺中市自行車道景觀綠美化改善工程",
+        cat: "自行車道與公園景觀",
+        summary: "合計 34 公里｜工程經費 ： 3000萬",
+        images: [
+          "./image/第19頁113年度臺中市自行車道景觀綠美化改善工程.jpg"
+        ],
+        captions: ["東豐自行車綠廊與石岡火車廂景觀"]
+      },
+      {
+        title: "113年度豐原后里東勢及石岡區自行車道修繕工程",
+        cat: "自行車道與公園景觀",
+        summary: "1,000平方公尺｜工程經費 ： 800萬",
+        images: [
+          "./image/第18頁113年度豐原后里東勢及石岡區自行車道修繕工程-1.jpg",
+          "./image/第18頁113年度豐原后里東勢及石岡區自行車道修繕工程-2.jpg"
+        ],
+        captions: ["櫻花自行車道與木棧平台", "東豐自行車綠廊／后豐鐵馬道入口意象牆"]
+      },
+      {
+        title: "臺中市石岡區東豐綠廊道周遭綠美化景觀營造工程",
+        cat: "自行車道與公園景觀",
+        summary: "3,000平方公尺｜工程經費 ： 500萬",
+        youtube: "AurkeVitVs4",
+        images: [
+          "./image/第18頁臺中市石岡區東豐綠廊道周遭綠美化景觀營造工程-2.jpg",
+          "./image/第18頁臺中市石岡區東豐綠廊道周遭綠美化景觀營造工程-1.jpg"
+        ],
+        captions: ["九重葛、廣場鋪面與遊具區", "大樹與環形木質座椅"]
+      },
+      {
+        title: "頂花園教育場域景觀工程",
+        cat: "自行車道與公園景觀",
+        summary: "500平方公尺｜工程經費 ： 500萬",
+        images: [
+          "./image/第17頁頂花園教育場域景觀工程-3.jpg",
+          "./image/第17頁頂花園教育場域景觀工程-1.jpg",
+          "./image/第17頁頂花園教育場域景觀工程-2.jpg",
+          "./image/第17頁頂花園教育場域景觀工程-4.jpg"
+        ],
+        captions: ["入口意象與都會背景", "屋頂水耕／食農教育植栽區", "木棧道與高架植栽箱露台", "生態水池與食農教育互動區"]
+      },
+      {
+        title: "海棠島水陸域設施建構工程",
+        cat: "步道與觀光遊憩",
+        summary: "1公頃｜工程經費 ： 6,200萬",
+        youtube: "GuEZXgsTDuw",
+        images: [
+          "./image/第17頁海棠島水陸域設施建構工程-2.jpg",
+          "./image/第17頁海棠島水陸域設施建構工程-1.jpg",
+          "./image/第17頁海棠島水陸域設施建構工程-3.jpg",
+          "./image/第17頁海棠島水陸域設施建構工程-4.jpg"
+        ],
+        captions: ["水域浮動碼頭與湖面山景倒影", "海棠島水域遊憩園區入口意象", "藍色貨櫃服務設施與木柵", "深色貨櫃管理站與林蔭廣場"]
+      },
+      {
+        title: "111年度東后豐自行車道遊憩設施改善工程",
+        cat: "自行車道與公園景觀",
+        summary: "2,000平方公尺｜工程經費 ： 1,500萬",
+        youtube: "4OlaUvdhpDc",
+        images: [
+          "./image/第13頁111年度東后豐自行車道遊憩設施改善工程-1.jpg",
+          "./image/第13頁111年度東后豐自行車道遊憩設施改善工程-2.jpg",
+          "./image/第13頁111年度東后豐自行車道遊憩設施改善工程-3.jpg",
+          "./image/第13頁111年度東后豐自行車道遊憩設施改善工程-4.jpg"
+        ],
+        captions: ["水霧環形意象裝置", "鐵道意象休憩棚架", "石磚步道與陽光植栽", "砌石駁坎與庭園景觀"]
+      },
+      {
+        title: "奮起湖地區周邊遊憩環境優化工程",
+        cat: "步道與觀光遊憩",
+        summary: "奮起湖老街入口改善<br>｜工程經費 ： 3,500萬",
+        images: [
+          "./image/第16頁奮起湖地區周邊遊憩環境優化工程-1.jpg",
+          "./image/第16頁奮起湖地區周邊遊憩環境優化工程-2.jpg"
+        ],
+        captions: ["老街入口木棧廣場與休憩座椅", "洗石子階梯與入口意象牆"]
+      },
+      {
+        title: "石棹茶街及周邊遊憩服務設施改善工程",
+        cat: "步道與觀光遊憩",
+        summary: "街道鋪面改善3,900平方公尺<br>｜工程經費 ： 2,600萬",
+        youtube: "MwmPMAjA-y8",
+        images: [
+          "./image/第16頁石棹茶街及周邊遊憩服務設施改善工程-1.jpg",
+          "./image/第16頁石棹茶街及周邊遊憩服務設施改善工程-2.jpg"
+        ],
+        captions: ["木棧觀景平台與遠山", "日式公廁與服務設施外觀"]
+      },
+      {
+        title: "茶林山步道及周邊環境改善工程",
+        cat: "步道與觀光遊憩",
+        summary: "杉林步道450公尺｜工程經費 ： 2,400萬",
+        images: [
+          "./image/第15頁茶林山步道及周邊環境改善工程-1.jpg",
+          "./image/第15頁茶林山步道及周邊環境改善工程-2.jpg"
+        ],
+        captions: ["茶園木棧觀景台與山景", "木棧觀景平台與藍天白雲"]
+      },
+      {
+        title: "瑞峰1314既有步道及周邊環境改善工程",
+        cat: "步道與觀光遊憩",
+        summary: "杉林步道250公尺｜工程經費 ： 1,900萬",
+        images: [
+          "./image/第15頁瑞峰1314既有步道及周邊環境改善工程-1.jpg",
+          "./image/第15頁瑞峰1314既有步道及周邊環境改善工程-2.jpg"
+        ],
+        captions: ["1314 愛情塔與觀景台", "竹林涼亭與透水磚廣場"]
+      },
+      {
+        title: "隙頂二延平步道觀光環境優化工程",
+        cat: "步道與觀光遊憩",
+        summary: "杉林步道1,190公尺<br>｜工程經費 ： 2,600萬",
+        images: [
+          "./image/第14頁隙頂二延平步道觀光環境優化工程-1.jpg",
+          "./image/第14頁隙頂二延平步道觀光環境優化工程-2.jpg"
+        ],
+        captions: ["筆直延伸的木棧道與群山視野", "蜿蜒下行的木棧道與茶園山景"]
+      },
+      {
+        title: "奮起湖地區杉林步道及周邊環境改善工程",
+        cat: "步道與觀光遊憩",
+        summary: "杉林步道760公尺｜工程經費 ： 2,900萬",
+        images: [
+          "./image/第14頁奮起湖地區杉林步道及周邊環境改善工程-1.jpg",
+          "./image/第14頁奮起湖地區杉林步道及周邊環境改善工程-2.jpg"
+        ],
+        captions: ["杉林木棧步道與涼亭", "杉木林間階梯步道"]
+      },
+      {
+        title: "台61線龍鳳旅遊驛站改善工程",
+        cat: "步道與觀光遊憩",
+        summary: "1公頃｜工程經費 ：4,300萬",
+        images: [
+          "./image/第13頁台61線龍鳳旅遊驛站改善工程-2.jpg",
+          "./image/第13頁台61線龍鳳旅遊驛站改善工程-1.jpg",
+          "./image/第13頁台61線龍鳳旅遊驛站改善工程-3.jpg"
+        ],
+        captions: ["白色建築彩繪牆與廣場鋪面", "木棧步道與指標牌", "戶外廣場與綠地樹蔭"]
+      },
+      {
+        title: "魚池鄉金龍山遊憩區整體營造暨景觀改善工程",
+        cat: "步道與觀光遊憩",
+        summary: "4公頃｜工程經費 ：3,200萬",
+        images: [
+          "./image/第12頁魚池鄉金龍山遊憩區整體營造暨景觀改善工程-1.jpg",
+          "./image/第12頁魚池鄉金龍山遊憩區整體營造暨景觀改善工程-2.jpg",
+          "./image/第12頁魚池鄉金龍山遊憩區整體營造暨景觀改善工程-3.jpg",
+          "./image/第12頁魚池鄉金龍山遊憩區整體營造暨景觀改善工程-4.jpg",
+          "./image/第12頁魚池鄉金龍山遊憩區整體營造暨景觀改善工程-5.jpg",
+          "./image/第12頁魚池鄉金龍山遊憩區整體營造暨景觀改善工程-6.jpg"
+        ],
+        captions: ["觀景涼亭與遠山", "觀景平台與群山視野", "步道景觀紀錄", "遊憩區環境設施", "視野平台工程", "無障礙停車場與景觀"]
+      },
+      {
+        title: "彰化縣東勢林場遊樂區景觀統包工程",
+        cat: "步道與觀光遊憩",
+        summary: "1公頃｜工程經費 ：1億",
+        youtube: "YN2TaxAH7eU",
+        images: [
+          "./image/第11頁彰化縣東勢林場遊樂區景觀統包工程-5.jpg",
+          "./image/第11頁彰化縣東勢林場遊樂區景觀統包工程-1.jpg",
+          "./image/第11頁彰化縣東勢林場遊樂區景觀統包工程-2.jpg",
+          "./image/第11頁彰化縣東勢林場遊樂區景觀統包工程-3.jpg",
+          "./image/第11頁彰化縣東勢林場遊樂區景觀統包工程-4.jpg",
+          "./image/第11頁彰化縣東勢林場遊樂區景觀統包工程-6.jpg"
+        ],
+        captions: ["體能訓練區入口與繩網設施", "園區景觀環境", "圓形木構通道遊具", "森林彈跳網休憩區", "高架網格欄杆與綠意", "戶外陽傘休憩露台"]
+      },
+      {
+        title: "觸口遊客中心及牛埔仔大草原周邊環境改善工程",
+        cat: "步道與觀光遊憩",
+        summary: "2公頃｜工程經費 ：1,800萬",
+        images: [
+          "./image/第10頁觸口遊客中心及牛埔仔大草原周邊環境改善工程-1.jpg"
+        ],
+        captions: ["遊客中心與大草原周邊環境"]
+      },
+      {
+        title: "2018臺中世界花卉博覽會后里馬場植栽佈展工程",
+        cat: "自行車道與公園景觀",
+        summary: "10公頃｜工程經費 ：6,600萬",
+        youtube: "Yq8BKrBZc28",
+        pano: "https://www.720yun.com/t/d07jezmw5n4?scene_id=19662301",
+        images: [
+          "./image/第9頁2018臺中世界花卉博覽會后里馬場植栽佈展工程-1.jpg",
+          "./image/第9頁2018臺中世界花卉博覽會后里馬場植栽佈展工程-2.jpg",
+          "./image/第9頁2018臺中世界花卉博覽會后里馬場植栽佈展工程-3.jpg",
+          "./image/第9頁2018臺中世界花卉博覽會后里馬場植栽佈展工程-4.jpg",
+          "./image/第9頁2018臺中世界花卉博覽會后里馬場植栽佈展工程-5.jpg"
+        ],
+        captions: ["后里馬場植栽佈展實景", "花卉造景與步道", "園區植栽配置", "佈展空間紀錄", "竣工景觀總覽"]
+      },
+      {
+        title: "2018臺中世界花卉博覽會外埔永豐園區細部植栽工程",
+        cat: "自行車道與公園景觀",
+        summary: "14公頃｜工程經費 ： 8.2億",
+        youtube: "TcRMhIssOKY",
+        pano: "https://www.720yun.com/t/2f0jezmwzu8?scene_id=19424561",
+        images: [
+          "./image/第8頁2018臺中世界花卉博覽會外埔永豐園區細部植栽工程-1.jpg",
+          "./image/第8頁2018臺中世界花卉博覽會外埔永豐園區細部植栽工程-2.jpg",
+          "./image/第8頁2018臺中世界花卉博覽會外埔永豐園區細部植栽工程-3.jpg",
+          "./image/第8頁2018臺中世界花卉博覽會外埔永豐園區細部植栽工程-4.jpg",
+          "./image/第8頁2018臺中世界花卉博覽會外埔永豐園區細部植栽工程-5.jpg"
+        ],
+        captions: ["外埔永豐園區植栽景觀", "細部植栽配置", "園區步道綠美化", "花卉景觀營造", "竣工全區環境"]
+      },
+      {
+        title: "嘉義縣水銀路燈落日計畫工程",
+        cat: "公共照明與基礎設施",
+        summary: "嘉義縣全區舊式水銀路燈汰換為節能 LED 節能照明之監造作業",
+        images: [
+          "./image/第7頁嘉義縣水銀路燈落日計畫工程.jpg"
+        ],
+        captions: ["嘉義縣水銀路燈汰換為節能 LED 照明實績"]
+      },
+      {
+        title: "苗栗縣水銀路燈落日計畫工程標(第一區)",
+        cat: "公共照明與基礎設施",
+        summary: "苗栗縣第一區公共道路水銀路燈汰換為 LED 節能照明之監造作業",
+        images: [
+          "./image/第7頁苗栗縣水銀路燈落日計畫工程標(第一區).jpg"
+        ],
+        captions: ["苗栗縣第一區道路 LED 路燈照明實績"]
+      },
+      {
+        title: "彰化縣水銀路燈落日計畫工程",
+        cat: "公共照明與基礎設施",
+        summary: "彰化縣公共道路水銀路燈汰換為 LED 節能照明之監造作業",
+        images: [
+          "./image/第7頁嘉義縣水銀路燈落日計畫工程苗栗縣水銀路燈落日計畫工程標(第一區)彰化縣水銀路燈落日計畫工程.jpg"
+        ],
+        captions: ["水銀路燈汰換為節能 LED 照明實績"]
+      },
+      {
+        title: "興富發建設-竹北莊敬段269地號-巨人",
+        cat: "社會住宅與建築機電",
+        summary: "地下6層、地上23層<br>｜總樓地板面積432戶",
+        images: [
+          "./image/第7頁興富發建設-竹北莊敬段269地號-巨人-1.jpg",
+          "./image/第7頁興富發建設-竹北莊敬段269地號-巨人-2.jpg",
+          "./image/第7頁興富發建設-竹北莊敬段269地號-巨人-3.jpg"
+        ],
+        captions: ["建築外觀與量體", "機電與公設實景", "社區環境紀錄"]
+      },
+      {
+        title: "臺中大都會歌劇院新建工程-第二期主體工程",
+        cat: "社會住宅與建築機電",
+        summary: "地下1層、地上6層<br>｜總樓地板面積15,473平方公尺",
+        youtube: "vS8hIjFCB4U",
+        images: [
+          "./image/第6頁臺中大都會歌劇院新建工程-第二期主體工程-1.jpg",
+          "./image/第6頁臺中大都會歌劇院新建工程-第二期主體工程-2.jpg"
+        ],
+        captions: ["主體建築外觀實景", "曲面建築與機電界面整合"]
+      },
+      {
+        title: "國立中央大學國鼎光電大樓與客家學院大樓新建工程",
+        cat: "社會住宅與建築機電",
+        summary: "地下1層、地上7層<br>｜總樓地板面積6,155平方公尺",
+        images: [
+          "./image/第5頁國立中央大學國鼎光電大樓與客家學院大樓新建工程.jpg"
+        ],
+        captions: ["校園大樓新建工程實景"]
+      },
+      {
+        title: "國立中央大學人文社會科學大樓新建工程暨植栽工程",
+        cat: "社會住宅與建築機電",
+        summary: "地下1層、地上5層<br>｜總樓地板面積1,682平方公尺",
+        images: [
+          "./image/第5頁國立中央大學人文社會科學大樓新建工程暨植栽工程.jpg"
+        ],
+        captions: ["人文社會科學大樓與植栽實景"]
+      },
+      {
+        title: "高鐵桃園車站特定區區段徵收公共工程機電後續整合標",
+        cat: "公共照明與基礎設施",
+        summary: "監控中心地下2 層、地上1 層<br>｜總面積地下管道6.6 公里",
+        images: [
+          "./image/第4頁高鐵桃園車站特定區區段徵收公共工程機電後續整合標-1.jpg",
+          "./image/第4頁高鐵桃園車站特定區區段徵收公共工程機電後續整合標-2.jpg"
+        ],
+        captions: ["監控中心與機電整合實景", "地下管道工程紀錄"]
+      },
+      {
+        title: "中臺科技大學圖書館新建工程",
+        cat: "社會住宅與建築機電",
+        summary: "地下2層、地上5層<br>｜總樓地板面積 9,737平方公尺",
+        images: [
+          "./image/第4頁臺中臺科技大學圖書館新建工程.jpg"
+        ],
+        captions: ["圖書館新建工程外觀實景"]
+      }
+    ];
+
+    function attachFallback(imgEl, rawPath, fallbackEl) {
+      const base = rawPath.replace(/\.[^/.]+$/, '');
+      const initialExt = rawPath.match(/\.[^/.]+$/)?.[0] || '.jpg';
+      const tryList = [initialExt, ...EXTS.filter(e => e !== initialExt)];
+      let idx = 0;
+
+      imgEl.onerror = () => {
+        idx++;
+        if (idx < tryList.length) {
+          imgEl.src = base + tryList[idx];
+        } else {
+          imgEl.style.display = 'none';
+          if (fallbackEl) fallbackEl.style.display = 'flex';
+        }
+      };
+      imgEl.src = base + tryList[0];
+    }
+
+    // Load Hero Avatar
+    attachFallback(
+      document.getElementById('heroAvatarImg'),
+      './image/第1頁大頭貼.jpg',
+      document.getElementById('heroAvatarFallback')
+    );
+
+    const grid = document.getElementById('portfolioGrid');
+
+    function renderGrid(cat = 'all') {
+      grid.innerHTML = '';
+      const list = cat === 'all' ? projects : projects.filter(p => p.cat === cat);
+      list.forEach((p) => {
+        const card = document.createElement('div');
+        card.className = 'project-card reveal visible';
+
+        let actionsHTML = '';
+        if (p.youtube || p.pano) {
+          actionsHTML = '<div class="card-actions">';
+          if (p.youtube) {
+            actionsHTML += `<button type="button" class="action-btn yt-btn" data-yt="${p.youtube}" data-title="${p.title}">&#9654; 觀看影片</button>`;
+          }
+          if (p.pano) {
+            actionsHTML += `<a class="action-btn pano-btn" href="${p.pano}" target="_blank" rel="noopener noreferrer">360° 全景 &#8599;</a>`;
+          }
+          actionsHTML += '</div>';
+        }
+
+        card.innerHTML = `
+          <div class="card-thumb">
+            <img alt="${p.title}" loading="lazy" />
+            <div class="img-fallback"><strong>${p.title}</strong><span>實景照片載入中</span></div>
+            <span class="card-badge">${p.cat}</span>
+            <span class="card-count">${p.images.length} 張</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">${p.title}</div>
+            <div class="card-summary"><strong>簡介：</strong><span>${p.summary}</span></div>
+            ${actionsHTML}
+          </div>
+        `;
+        const img = card.querySelector('img');
+        const fb = card.querySelector('.img-fallback');
+        attachFallback(img, p.images[0], fb);
+
+        // Prevent YouTube button click from opening the photo lightbox
+        const ytBtn = card.querySelector('.yt-btn');
+        if (ytBtn) {
+          ytBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openVideoLightbox(ytBtn.dataset.yt, ytBtn.dataset.title);
+          });
+        }
+        // Prevent 360° Panorama link click from opening the photo lightbox
+        const panoBtn = card.querySelector('.pano-btn');
+        if (panoBtn) {
+          panoBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+          });
+        }
+
+        card.addEventListener('click', () => openLightbox(p, 0));
+        grid.appendChild(card);
+      });
+    }
+
+    renderGrid('all');
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderGrid(btn.dataset.cat);
+      });
+    });
+
+    // Photo Lightbox logic
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbDesc = document.getElementById('lbDesc');
+    const lbCounter = document.getElementById('lbCounter');
+    let currentProj = null;
+    let currentIdx = 0;
+
+    function openLightbox(proj, idx) {
+      currentProj = proj;
+      currentIdx = idx;
+      updateLightbox();
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function updateLightbox() {
+      if (!currentProj) return;
+      lbImg.style.display = 'block';
+      attachFallback(lbImg, currentProj.images[currentIdx], null);
+      lbTitle.textContent = currentProj.title;
+      lbDesc.textContent = (currentProj.captions && currentProj.captions[currentIdx]) ? currentProj.captions[currentIdx] : currentProj.summary.replace(/<br\s*\/?>/gi, ' ');
+      lbCounter.textContent = `${currentIdx + 1} / ${currentProj.images.length}`;
+    }
+
+    function closeLightbox() {
+      lb.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('lbClose').addEventListener('click', closeLightbox);
+    lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+    document.getElementById('lbPrev').addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!currentProj) return;
+      currentIdx = (currentIdx - 1 + currentProj.images.length) % currentProj.images.length;
+      updateLightbox();
+    });
+    document.getElementById('lbNext').addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!currentProj) return;
+      currentIdx = (currentIdx + 1) % currentProj.images.length;
+      updateLightbox();
+    });
+
+    // YouTube Video Lightbox logic
+    const vlb = document.getElementById('videoLightbox');
+    const vlbIframe = document.getElementById('vlbIframe');
+    const vlbTitle = document.getElementById('vlbTitle');
+
+    function openVideoLightbox(videoId, title) {
+      vlbIframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1`;
+      vlbTitle.textContent = title;
+      vlb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeVideoLightbox() {
+      vlb.classList.remove('open');
+      vlbIframe.src = '';
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('vlbClose').addEventListener('click', closeVideoLightbox);
+    vlb.addEventListener('click', (e) => { if (e.target === vlb) closeVideoLightbox(); });
+
+    document.addEventListener('keydown', (e) => {
+      if (vlb.classList.contains('open') && e.key === 'Escape') {
+        closeVideoLightbox();
+        return;
+      }
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') document.getElementById('lbPrev').click();
+      if (e.key === 'ArrowRight') document.getElementById('lbNext').click();
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
